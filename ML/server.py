@@ -57,3 +57,5 @@ async def sentiment(item: Item):
                 "successful": False,
             }
         )
+
+        # hai
