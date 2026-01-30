@@ -10,13 +10,12 @@ from dotenv import load_dotenv
 load_dotenv()
 
 #TODO 
-# create a cluster based model with better text-classification embedding, multilanguage if possible
 # should be able to handle multiple request at same time utilizing full cores
 # add hash based encryption and redis cache for continous request responses
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.pipe = pipeline("text-classification", model="tabularisai/multilingual-sentiment-analysis")
+    app.state.pipe = pipeline("text-classification", model="cardiffnlp/twitter-xlm-roberta-base-sentiment")
     app.state.key = os.getenv("KEY")
     app.state.max = os.getenv("MAX")
     yield 
