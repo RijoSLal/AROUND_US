@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nearby - Anonymous Chat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .radar-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-[#0F172A] text-white min-h-screen flex items-center justify-center p-4 overflow-hidden">
+    <!-- Animated Background Circles -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div class="w-[500px] h-[500px] border border-cyan-500/20 rounded-full radar-pulse"></div>
+        <div class="w-[300px] h-[300px] border border-cyan-500/10 rounded-full radar-pulse" style="animation-delay: 1s">
+        </div>
+    </div>
+
+    <div class="max-w-md w-full relative z-10 text-center space-y-12">
+        <!-- Logo/Icon Section -->
+        <div class="relative inline-block">
+            <div
+                class="w-24 h-24 bg-gradient-to-tr from-cyan-500 to-blue-600 rounded-3xl flex items-center justify-center shadow-2xl shadow-cyan-500/20 rotate-12">
+                <svg class="w-12 h-12 text-white -rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            </div>
+            <div
+                class="absolute -top-2 -right-2 w-6 h-6 bg-green-500 rounded-full border-4 border-[#0F172A] animate-bounce">
+            </div>
+        </div>
+
+        <!-- Typography -->
+        <div class="space-y-4">
+            <h1
+                class="text-5xl font-extrabold tracking-tighter bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                Nearby</h1>
+            <p class="text-gray-400 text-lg font-medium px-4">Chat anonymously with anyone within <span
+                    class="text-cyan-400 font-bold">1-5 km</span>. No names, just connection.</p>
+        </div>
+
+        <!-- Distance Info/Stats -->
+        <div class="grid grid-cols-2 gap-4 px-6">
+            <div class="glass p-4 rounded-2xl">
+                <div class="text-2xl font-bold text-white">124</div>
+                <div class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">Nearby Now</div>
+            </div>
+            <div class="glass p-4 rounded-2xl">
+                <div class="text-2xl font-bold text-white">5km</div>
+                <div class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">Range</div>
+            </div>
+        </div>
+
+        <!-- Action -->
+        <div class="px-6 pt-8">
+            <a href="chat.html"
+                class="block w-full py-5 bg-white text-[#0F172A] font-bold rounded-2xl shadow-xl shadow-cyan-500/10 hover:scale-[1.02] active:scale-[0.98] transition-all text-center text-lg">
+                Enter Chat Room
+            </a>
+            <p class="mt-6 text-[10px] text-gray-500 font-semibold uppercase tracking-widest">Always anonymous •
+                Location data encrypted</p>
+        </div>
+    </div>
+</body>
+
+</html>
